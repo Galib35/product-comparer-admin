@@ -1,0 +1,215 @@
+@import './variables.scss';
+@import './mixins.scss';
+
+// Layout structure
+.detail-header-card {
+  @include card-glass;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $space-8;
+  padding: $space-6;
+  gap: $space-4;
+
+  @include mobile {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.vendor-meta-summary {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+
+  .vendor-title-wrapper {
+    display: flex;
+    flex-direction: column;
+
+    .vendor-detail-name {
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+      color: $color-text-primary;
+    }
+
+    .vendor-detail-meta {
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+    }
+  }
+}
+
+// Score Breakdown Section
+.score-breakdown-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: $space-6;
+  margin-bottom: $space-8;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.final-score-overview {
+  @include card-glass;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: $space-8;
+  gap: $space-4;
+
+  .final-score-title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-secondary;
+  }
+
+  .final-score-meta {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+}
+
+.pillar-scores-list {
+  @include card-glass;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: $space-6;
+  gap: $space-4;
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: $space-6;
+  }
+}
+
+.pillar-detail-card {
+  background-color: rgba($color-primary, 0.02);
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: $space-4;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+
+  .pillar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .pillar-label {
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+      color: $color-text-secondary;
+    }
+
+    .pillar-value {
+      font-size: $font-size-base;
+      font-weight: $font-weight-bold;
+      color: $color-text-primary;
+    }
+  }
+
+  .pillar-progress-track {
+    height: 8px;
+    background-color: rgba($color-text-muted, 0.15);
+    border-radius: $radius-full;
+    overflow: hidden;
+  }
+
+  .pillar-progress-bar {
+    height: 100%;
+    border-radius: $radius-full;
+    transition: width 0.6s ease-out;
+  }
+
+  .pillar-desc {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+    margin-top: 2px;
+  }
+}
+
+// Signals List Card
+.signals-section-card {
+  @include card-glass;
+  padding: $space-6;
+  margin-bottom: $space-8;
+
+  .signals-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $space-6;
+    gap: $space-4;
+
+    @include mobile {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .signals-title {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      color: $color-text-primary;
+    }
+  }
+}
+
+.signal-source-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  text-transform: capitalize;
+
+  .source-logo-circle {
+    width: 28px;
+    height: 28px;
+    border-radius: $radius-full;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba($color-primary, 0.06);
+    color: $color-primary;
+    font-size: 13px;
+    font-weight: 700;
+  }
+}
+
+.sentiment-breakdown-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 140px;
+
+  .sentiment-numbers {
+    display: flex;
+    justify-content: space-between;
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+    font-weight: $font-weight-medium;
+  }
+
+  .sentiment-bar-multi {
+    display: flex;
+    height: 8px;
+    background-color: rgba($color-text-muted, 0.1);
+    border-radius: $radius-full;
+    overflow: hidden;
+
+    .bar-segment {
+      height: 100%;
+      
+      &.pos { background-color: $color-success; }
+      &.neu { background-color: $color-warning; }
+      &.neg { background-color: $color-error; }
+    }
+  }
+}

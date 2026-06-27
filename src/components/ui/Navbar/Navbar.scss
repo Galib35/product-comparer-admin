@@ -1,0 +1,175 @@
+@import '../../../styles/variables.scss';
+@import '../../../styles/mixins.scss';
+
+.navbar-header {
+  position: sticky;
+  top: 0;
+  z-index: $z-navbar;
+  background: $navbar-bg;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid $navbar-border;
+  box-shadow: $shadow-xs;
+  transition: $transition-base;
+}
+
+.navbar-container {
+  max-width: $container-max-width;
+  margin: 0 auto;
+  height: $navbar-height;
+  padding: 0 $space-6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-4;
+
+  @include desktop {
+    padding: 0 $container-padding-desktop;
+  }
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  cursor: pointer;
+  user-select: none;
+
+  .logo-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: $radius-md;
+    background: linear-gradient(135deg, $color-primary 0%, $color-primary-dark 100%);
+    color: $color-text-inverse;
+    box-shadow: $shadow-sm;
+
+    .shield-icon {
+      color: $color-text-inverse;
+    }
+
+    .db-icon {
+      position: absolute;
+      bottom: 6px;
+      color: $color-primary-light;
+    }
+  }
+
+  .brand-text {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+
+    em.admin-tag {
+      font-style: normal;
+      font-size: $font-size-xs;
+      font-weight: $font-weight-semibold;
+      background: linear-gradient(135deg, $color-primary-light 0%, $color-primary 100%);
+      color: $color-text-inverse;
+      padding: 1px 6px;
+      border-radius: $radius-sm;
+      margin-left: $space-1;
+      vertical-align: middle;
+    }
+  }
+}
+
+.navbar-nav {
+  display: flex;
+  align-items: center;
+  gap: $space-6;
+
+  @include mobile {
+    gap: $space-3;
+  }
+
+  .nav-link {
+    font-size: $font-size-base;
+    font-weight: $font-weight-medium;
+    color: $color-text-secondary;
+    padding: $space-2 0;
+    position: relative;
+    transition: $transition-fast;
+
+    &:hover {
+      color: $color-text-primary;
+    }
+
+    &.active {
+      color: $color-primary;
+      font-weight: $font-weight-semibold;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background-color: $color-primary;
+        border-radius: $radius-full;
+        box-shadow: 0 2px 4px rgba($color-primary, 0.4);
+      }
+    }
+  }
+
+  .nav-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    background-color: rgba($color-primary, 0.08);
+    color: $color-primary;
+    padding: $space-2 $space-4;
+    border-radius: $radius-md;
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    transition: $transition-base;
+
+    &:hover {
+      background-color: $color-primary;
+      color: $color-text-inverse;
+      transform: translateY(-1px);
+    }
+
+    &.active {
+      background-color: $color-primary;
+      color: $color-text-inverse;
+    }
+
+    @include mobile {
+      padding: $space-2 $space-3;
+      span {
+        display: none; // hide text on small mobile screens, keep icon
+      }
+    }
+  }
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+
+  .theme-toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: $radius-full;
+    border: 1px solid $color-border;
+    background-color: $color-surface-solid;
+    color: $color-text-secondary;
+    cursor: pointer;
+    transition: $transition-base;
+
+    &:hover {
+      background-color: $color-bg;
+      color: $color-text-primary;
+      border-color: $color-border-mid;
+      transform: scale(1.05);
+    }
+  }
+}

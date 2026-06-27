@@ -1,0 +1,274 @@
+@import './variables.scss';
+@import './mixins.scss';
+
+// Statistics Grid
+.stats-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: $space-6;
+  margin-bottom: $space-8;
+}
+
+.stat-card {
+  @include card-glass;
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  padding: $space-6;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, $color-primary, $color-primary-light);
+  }
+
+  .stat-icon-wrapper {
+    width: 48px;
+    height: 48px;
+    border-radius: $radius-md;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba($color-primary, 0.08);
+    color: $color-primary;
+    flex-shrink: 0;
+  }
+
+  .stat-info {
+    display: flex;
+    flex-direction: column;
+
+    .stat-value {
+      font-size: $font-size-2xl;
+      font-weight: $font-weight-bold;
+      color: $color-text-primary;
+      line-height: $line-height-tight;
+    }
+
+    .stat-label {
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+      font-weight: $font-weight-medium;
+      margin-top: $space-1;
+    }
+  }
+}
+
+// Controls Section
+.dashboard-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $space-6;
+  gap: $space-4;
+
+  @include mobile {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.search-input-wrapper {
+  position: relative;
+  flex: 1;
+  max-width: 400px;
+
+  @include mobile {
+    max-width: 100%;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: $space-4;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $color-text-muted;
+    pointer-events: none;
+  }
+
+  .search-field {
+    width: 100%;
+    padding: $space-3 $space-4 $space-3 $space-10;
+    border-radius: $radius-md;
+    border: 1px solid $color-border;
+    background-color: $color-surface-solid;
+    color: $color-text-primary;
+    font-family: $font-sans;
+    font-size: $font-size-base;
+    transition: $transition-base;
+
+    &:focus {
+      outline: none;
+      border-color: $color-primary;
+      box-shadow: 0 0 0 3px rgba($color-primary, 0.1);
+    }
+
+    &::placeholder {
+      color: $color-text-muted;
+    }
+  }
+}
+
+// Vendor list styling
+.vendor-list-section {
+  @include card-glass;
+  padding: 0;
+  overflow: hidden;
+}
+
+.vendor-row-details {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.vendor-details-info {
+  display: flex;
+  flex-direction: column;
+  
+  .vendor-title {
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+
+  .vendor-products {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+}
+
+.scores-column-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-4;
+  width: 100%;
+  max-width: 450px;
+
+  @include mobile {
+    display: none; // hide individual pillar detail scores on mobile lists to prevent congestion
+  }
+}
+
+.score-pillar-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  .pillar-name {
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+    font-weight: $font-weight-medium;
+  }
+
+  .pillar-bar-bg {
+    height: 6px;
+    background-color: rgba($color-text-muted, 0.15);
+    border-radius: $radius-full;
+    overflow: hidden;
+    margin-top: 2px;
+  }
+
+  .pillar-bar-fill {
+    height: 100%;
+    border-radius: $radius-full;
+    transition: width 0.6s ease-out;
+  }
+
+  .pillar-value {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+}
+
+.actions-cell {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.action-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-sm;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid $color-border;
+  background-color: $color-surface-solid;
+  color: $color-text-secondary;
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover {
+    background-color: rgba($color-primary, 0.05);
+    color: $color-primary;
+    border-color: rgba($color-primary, 0.2);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// Loading Skeletons
+.skeleton-row {
+  height: 72px;
+  border-bottom: 1px solid $color-border;
+  display: flex;
+  align-items: center;
+  padding: 0 $space-6;
+  gap: $space-4;
+}
+
+.skeleton-box {
+  background: linear-gradient(90deg, var(--color-bg-shimmer) 25%, var(--color-bg-darker) 50%, var(--color-bg-shimmer) 75%);
+  background-size: 200% 100%;
+  animation: loading-shimmer 1.4s infinite;
+  border-radius: $radius-sm;
+
+  &.sk-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+  }
+  
+  &.sk-title {
+    width: 120px;
+    height: 16px;
+  }
+
+  &.sk-text {
+    width: 80px;
+    height: 12px;
+    margin-top: 6px;
+  }
+
+  &.sk-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+  }
+
+  &.sk-pill {
+    width: 70px;
+    height: 24px;
+    border-radius: 50px;
+  }
+}
+
+@keyframes loading-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
